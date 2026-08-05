@@ -1,0 +1,436 @@
+/* ===== المتغيرات العامة ===== */
+:root {
+    --bg: #f5f7fa;
+    --card-bg: #ffffff;
+    --text: #2c3e50;
+    --header-bg: #2c3e50;
+    --header-text: #ffffff;
+    --border: #ddd;
+    --shadow: 0 2px 10px rgba(0,0,0,0.08);
+    --primary: #3498db;
+    --success: #27ae60;
+    --danger: #e74c3c;
+    --warning: #f39c12;
+  }
+  .dark-mode {
+    --bg: #1a1a2e;
+    --card-bg: #16213e;
+    --text: #eee;
+    --header-bg: #0f3460;
+    --header-text: #fff;
+    --border: #444;
+    --shadow: 0 2px 10px rgba(255,255,255,0.05);
+  }
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background 0.3s, color 0.3s, border 0.3s;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    padding: 20px;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--header-bg);
+    color: var(--header-text);
+    padding: 15px 25px;
+    border-radius: 12px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  header h1 { font-size: 1.8rem; }
+  .header-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .header-controls button, .header-controls .btn {
+    background: #1abc9c;
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: 0.3s;
+  }
+  .header-controls button:hover, .header-controls .btn:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+  .btn-dark-toggle {
+    background: #34495e !important;
+  }
+  .btn-dark-toggle:hover { background: #2c3e50 !important; }
+  .hidden { display: none !important; }
+  
+  /* شريط البحث والتصنيف */
+  #searchSection {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0;
+    background: var(--card-bg);
+    padding: 15px 20px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    align-items: center;
+  }
+  #searchSection input, #searchSection select {
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    flex: 1 1 200px;
+  }
+  #searchSection button {
+    padding: 10px 20px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  #searchSection button:hover { opacity: 0.8; }
+  
+  /* نموذج الإضافة */
+  #productForm {
+    background: var(--card-bg);
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+  }
+  #productForm h2 { margin-bottom: 15px; }
+  #addProductForm {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  #addProductForm .field-group {
+    flex: 1 1 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  #addProductForm input, #addProductForm select, #addProductForm textarea {
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    width: 100%;
+  }
+  #addProductForm textarea { min-height: 60px; resize: vertical; }
+  #addProductForm input[type="file"] { padding: 8px; background: var(--bg); }
+  #addProductForm button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    align-self: flex-end;
+  }
+  #addProductForm button:hover { opacity: 0.8; }
+  #addProductForm button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  /* إعدادات العملة والروابط */
+  #currencySettings, #appLinks {
+    background: var(--card-bg);
+    padding: 15px 20px;
+    margin: 15px 0;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+  }
+  #currencySettings label { font-weight: bold; }
+  #currencySettings select, #currencySettings input {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+  }
+  #currencySettings input { width: 80px; }
+  #currencySettings button, #appLinks .app-link {
+    background: var(--success);
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  #currencySettings button:hover, #appLinks .app-link:hover { opacity: 0.8; }
+  #appLinks .app-link.website { background: var(--primary); }
+  #appLinks .app-link.android { background: #27ae60; }
+  #appLinks .app-link.ios { background: #2c3e50; }
+  #appLinks .app-link.huawei { background: #e67e22; }
+  
+  /* سلة المشتريات */
+  #cartSidebar {
+    position: fixed;
+    left: -350px;
+    top: 0;
+    width: 340px;
+    height: 100%;
+    background: var(--card-bg);
+    box-shadow: 2px 0 15px rgba(0,0,0,0.3);
+    padding: 20px;
+    transition: left 0.3s;
+    z-index: 999;
+    overflow-y: auto;
+    color: var(--text);
+    border-left: 2px solid var(--border);
+  }
+  #cartSidebar.open { left: 0; }
+  #cartSidebar h2 { margin-bottom: 15px; }
+  .cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 0;
+  }
+  .cart-item .qty-controls button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    margin: 0 4px;
+  }
+  .cart-item .qty-controls button:hover { opacity: 0.7; }
+  .cart-total {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin: 15px 0;
+    text-align: center;
+  }
+  #checkoutBtn {
+    width: 100%;
+    padding: 12px;
+    background: var(--success);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+  #checkoutBtn:hover { opacity: 0.8; }
+  #cartCount {
+    background: var(--danger);
+    color: white;
+    border-radius: 50%;
+    padding: 2px 10px;
+    font-size: 0.9rem;
+    margin-right: 5px;
+  }
+  .cart-close {
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    float: left;
+    color: var(--text);
+  }
+  
+  /* شبكة المنتجات */
+  #productGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+  }
+  .product-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .product-card:hover { transform: translateY(-5px); }
+  .product-card .delete-btn {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: var(--danger);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 10;
+    opacity: 0.8;
+  }
+  .product-card .delete-btn:hover { opacity: 1; }
+  .product-card img, .product-card video {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background: #000;
+  }
+  .product-card .info {
+    padding: 15px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .product-card .info h3 { font-size: 1.2rem; }
+  .product-card .info .price {
+    color: var(--warning);
+    font-size: 1.3rem;
+    font-weight: bold;
+  }
+  .product-card .info .old-price {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 0.9rem;
+    margin-right: 10px;
+  }
+  .product-card .info .stock {
+    font-size: 0.9rem;
+    color: var(--success);
+  }
+  .product-card .info .stock.out { color: var(--danger); }
+  .product-card .info .rating {
+    display: flex;
+    gap: 4px;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .product-card .info .rating .star { color: #ddd; transition: 0.2s; }
+  .product-card .info .rating .star.active { color: #f1c40f; }
+  .product-card .info .desc {
+    font-size: 0.9rem;
+    color: #888;
+    margin: 4px 0;
+  }
+  .product-card .info .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .product-card .info .actions button {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: var(--primary);
+    color: white;
+    font-size: 0.9rem;
+    transition: 0.2s;
+  }
+  .product-card .info .actions button:hover { opacity: 0.8; }
+  .product-card .info .actions .add-to-cart { background: var(--success); }
+  .product-card .info .actions .share-btn { background: #9b59b6; }
+  .product-card .info .actions .print-btn { background: #95a5a6; }
+  
+  /* مودال كلمة المرور */
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+  }
+  .modal-overlay.hidden { display: none; }
+  .modal-box {
+    background: var(--card-bg);
+    padding: 25px 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    text-align: center;
+    color: var(--text);
+    max-width: 350px;
+    width: 90%;
+  }
+  .modal-box h3 { margin-bottom: 15px; font-size: 1.2rem; }
+  .modal-box input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 1rem;
+    margin-bottom: 15px;
+    text-align: center;
+  }
+  .modal-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+  .modal-buttons button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: 0.3s;
+  }
+  #confirmPassword { background: var(--success); color: white; }
+  #confirmPassword:hover { opacity: 0.8; }
+  #cancelPassword { background: #95a5a6; color: white; }
+  #cancelPassword:hover { opacity: 0.8; }
+  
+  /* رسائل التحميل */
+  .loading-message {
+    text-align: center;
+    color: #888;
+    font-size: 1.2rem;
+    padding: 40px;
+  }
+  .error-message {
+    text-align: center;
+    color: var(--danger);
+    font-size: 1.1rem;
+    padding: 20px;
+    background: var(--card-bg);
+    border-radius: 12px;
+    margin: 20px 0;
+  }
+  
+  @media (max-width: 600px) {
+    header { flex-direction: column; text-align: center; }
+    #productGrid { grid-template-columns: 1fr; }
+    #addProductForm .field-group { flex: 1 1 100%; }
+    #currencySettings, #appLinks { flex-direction: column; align-items: stretch; }
+    #cartSidebar { width: 100%; left: -100%; }
+  }

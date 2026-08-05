@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>متجر المنتجات - متجر حقيقي على الإنترنت</title>
+  <link rel="stylesheet" href="stylil.css">
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <h1>🛒 متجر المنتجات</h1>
+  <div class="header-controls">
+    <button id="toggleCart">🛍️ سلة <span id="cartCount">0</span></button>
+    <button id="toggleForm">➕ إضافة منتج</button>
+    <button class="btn-dark-toggle" id="darkToggle">🌙 وضع مظلم</button>
+    <span id="connectionStatus" style="font-size:0.8rem;margin-right:10px;">🟡 جاري الاتصال...</span>
+  </div>
+</header>
+
+<!-- ===== روابط التطبيق ===== -->
+<section id="appLinks">
+  <a href="#" class="app-link website" target="_blank">🌐 زيارة الموقع</a>
+  <a href="#" class="app-link android" target="_blank">📱 للأندرويد</a>
+  <a href="#" class="app-link ios" target="_blank">🍏 لأيفون</a>
+  <a href="#" class="app-link huawei" target="_blank">📲 لهواوي</a>
+</section>
+
+<!-- ===== إعدادات العملة ===== -->
+<section id="currencySettings">
+  <label>💵 العملة:</label>
+  <select id="currencySelect">
+    <option value="$">دولار ($)</option>
+    <option value="€">يورو (€)</option>
+    <option value="£">جنيه (£)</option>
+    <option value="د.ك">دينار كويتي</option>
+    <option value="ر.س">ريال سعودي</option>
+    <option value="د.إ">درهم إماراتي</option>
+    <option value="ج.م">جنيه مصري</option>
+    <option value="ل.ل">ليرة لبنانية</option>
+  </select>
+  <span>أو</span>
+  <input type="text" id="customCurrency" placeholder="رمز مخصص" maxlength="10">
+  <button id="applyCurrency">تطبيق</button>
+</section>
+
+<!-- ===== البحث والتصنيف ===== -->
+<section id="searchSection">
+  <input type="text" id="searchInput" placeholder="🔍 ابحث عن منتج...">
+  <select id="categoryFilter">
+    <option value="all">جميع التصنيفات</option>
+    <option value="الكترونيات">📱 إلكترونيات</option>
+    <option value="ملابس">👕 ملابس</option>
+    <option value="كتب">📚 كتب</option>
+    <option value="منزل">🏠 منزل</option>
+    <option value="أخرى">🎯 أخرى</option>
+  </select>
+  <button id="clearFilters">🗑️ إلغاء الفلتر</button>
+</section>
+
+<!-- ===== نموذج الإضافة ===== -->
+<section id="productForm" class="hidden">
+  <h2>➕ إضافة منتج جديد</h2>
+  <form id="addProductForm">
+    <div class="field-group">
+      <label>الاسم</label>
+      <input type="text" id="pName" required>
+    </div>
+    <div class="field-group">
+      <label>التصنيف</label>
+      <select id="pCategory">
+        <option value="الكترونيات">📱 إلكترونيات</option>
+        <option value="ملابس">👕 ملابس</option>
+        <option value="كتب">📚 كتب</option>
+        <option value="منزل">🏠 منزل</option>
+        <option value="أخرى">🎯 أخرى</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label>الصورة</label>
+      <input type="file" id="pImage" accept="image/*" required>
+    </div>
+    <div class="field-group">
+      <label>فيديو (اختياري)</label>
+      <input type="file" id="pVideo" accept="video/*">
+    </div>
+    <div class="field-group">
+      <label>السعر</label>
+      <input type="number" id="pPrice" step="0.01" required>
+    </div>
+    <div class="field-group">
+      <label>الخصم (%)</label>
+      <input type="number" id="pDiscount" min="0" max="100" value="0">
+    </div>
+    <div class="field-group">
+      <label>الكمية المتوفرة</label>
+      <input type="number" id="pStock" min="0" value="10" required>
+    </div>
+    <div class="field-group">
+      <label>الوصف</label>
+      <textarea id="pDesc" placeholder="وصف المنتج..."></textarea>
+    </div>
+    <button type="submit" id="submitProductBtn">➕ أضف المنتج</button>
+    <span id="uploadProgress" style="display:none;color:var(--primary);">⏳ جاري رفع الصورة...</span>
+  </form>
+</section>
+
+<!-- ===== شبكة المنتجات ===== -->
+<main id="productGrid">
+  <p style="text-align:center;color:#888;font-size:1.2rem;">⏳ جاري تحميل المنتجات...</p>
+</main>
+
+<!-- ===== سلة المشتريات (Sidebar) ===== -->
+<div id="cartSidebar">
+  <button class="cart-close" id="closeCart">✕</button>
+  <h2>🛍️ سلة المشتريات</h2>
+  <div id="cartItems"></div>
+  <div class="cart-total" id="cartTotal">المجموع: $0.00</div>
+  <button id="checkoutBtn">💳 إتمام الشراء</button>
+</div>
+
+<!-- ===== مودال كلمة المرور ===== -->
+<div id="passwordModal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <h3>🔐 أدخل كلمة المرور</h3>
+    <input type="password" id="adminPassword" placeholder="كلمة المرور..." autocomplete="off">
+    <div class="modal-buttons">
+      <button id="confirmPassword">✅ تأكيد</button>
+      <button id="cancelPassword">❌ إلغاء</button>
+    </div>
+    <p id="passwordError" style="color: var(--danger); margin-top: 8px; display: none;">❌ كلمة مرور خاطئة</p>
+  </div>
+</div>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+
+<script src="script.js"></script>
+</body>
+</html>
